@@ -13,6 +13,37 @@ from Modules.Plotters import Plotter
 from Modules.Helpers import Helper
 from Modules.Equations import Equation
 
+
+# ---------------- Integrador em GPU (PyTorch + torchdiffeq) ----------------
+# Import "preguiçoso": só carrega torch se o solver 'TORCH' for usado.
+_TORCH = None
+
+def _torch_odeint(system, y0, t_eval, args, method='dopri5',
+                  rtol=1.49012e-8, atol=1.49012e-8):
+    """Mesmo papel do scipy odeint, mas rodando em GPU (se houver).
+    Retorna array numpy (n_tempos, n_variaveis), igual ao odeint."""
+    global _TORCH
+    if _TORCH is None:
+        import torch
+        from torchdiffeq import odeint as torch_odeint
+        device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+        if device.type == 'cpu':
+            print("AVISO: CUDA não disponível, torchdiffeq rodando na CPU")
+        _TORCH = (torch, torch_odeint, device)
+    torch, torch_odeint, device = _TORCH
+
+    y0_t = torch.as_tensor(np.asarray(y0, dtype=np.float64), device=device)
+    t_t = torch.as_tensor(np.asarray(t_eval, dtype=np.float64), device=device)
+
+    # Reaproveita a mesma função de sistema do modelo (as operações de
+    # Equation funcionam igual com tensores do torch)
+    def rhs(t, y):
+        return torch.stack(system(t, y, *args))
+
+    with torch.no_grad():
+        sol = torch_odeint(rhs, y0_t, t_t, rtol=rtol, atol=atol, method=method)
+    return sol.cpu().numpy()
+
 # Representa um coeficiente com valor e limites
 class Coefficient:
     def __init__(self, bounds):
@@ -58,7 +89,19 @@ class Individual:
             initial_conditions = self.model.initial_conditions
             t_eval = self.model.t_eval
             t_span = self.model.t_span
-        
+
+        # 'TORCH' -> dopri5 | 'TORCH_DOPRI8', 'TORCH_BOSH3', etc. -> outro método do torchdiffeq
+        if solver.upper().startswith('TORCH'):
+            method = solver.split('_', 1)[1].lower() if '_' in solver else 'dopri5'
+            sol = _torch_odeint(
+                self.model.system,
+                initial_conditions,
+                t_eval,
+                args=(self, self.equation, self.model.labels),
+                method=method
+            )
+            return sol.T
+
         if solver.upper() == 'ODEINT':
             if info==False:
                 sol = odeint(

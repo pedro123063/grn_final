@@ -18,3 +18,16 @@ pegar calculo da funcao objetivo e ver se vale à penas fazer calculo em gpu
         +avaliar resultados e performance com uma chamada p depois ir juntando ( garantir consistencia antes de focar em performance)
         +migracao aos poucos. p perceber impacto
         +atencao : combinacao de operacoes aritmeticas em gpu diferente de cpu e f32 com double 
+
+rodou perfilador: 
+        +sugestao: empacotar dados do dicionario 
+        +
+rodar em gpu e cpu. verificar se resultados estao condizentes.
+    +como nao tenho o !msm integrador ! (lsoda/odeint) com o que uso atualmente, utilizar outro integracao que tenha equivalenntes em gpu e cpu.
+    +dps disso avaliar connnsistenncia dde resultados.
+        +plotar (boxplot) de ambos. ver interseccao.
+        +pode ser que mude um comportamennnto do alg de busca na gpu ( talvez por connta de como contas são feitas)
+    +dps disso, avaliar tempo
+    +perfillar gpu ( nsight ). funciona com python . 
+    + !! resolver uso de dicionario ( olhar versao com vetor que fiz antes -- talvez implementacao anterior nao tenha sido boa, mas vale à pena)
+        +vetor/matriz 2d é uma melhor ideia do que tensor num primeiro momento. 

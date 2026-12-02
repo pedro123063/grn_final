@@ -29,15 +29,15 @@ class Method:
     def __init__(self):
         pass
 
-    def run(self, logging, filepath, gens=5000, seed=None, error='SQUARED', solver='RK45', verbose=False, plot_best_ind=False,parallel=1,info=False):
-        logging.info(f"Starting execution for {self.__class__.__name__}: Solver={solver}, Error={error}, Seed={seed}")
+    def run(self, logging, filepath, gens=5000, seed=None, error='SQUARED', solver='RK45', verbose=False, plot_best_ind=False,parallel=1,info=False,rtol=1.49012e-8,atol=1.49012e-8):
+        logging.info(f"Starting execution for {self.__class__.__name__}: Solver={solver}, Error={error}, Seed={seed}, rtol={rtol}, atol={atol}")
         
         logging.info(f"comeco de execucao{time.strftime("%d/%m/%Y %H:%M:%S")}")
         logging.info(f"numero de cores: {parallel} | numero de geracoes : {gens} | seed:{seed}")
         start_time = time.time()
 
         try:
-            best_ind = self.execute(logging=logging, solver=solver, seed=seed, error=error, gens=gens, verbose=verbose,parallel=parallel,info=info)
+            best_ind = self.execute(logging=logging, solver=solver, seed=seed, error=error, gens=gens, verbose=verbose,parallel=parallel,info=info,rtol=rtol,atol=atol)
 
         except Exception as e:
             logging.error(f"Unexpected error: {e}", exc_info=True)
@@ -59,9 +59,9 @@ class Method:
                 
                 if self.model.train_percentage < 1.0:
                     print("calculando fitness baseado no teste")
-                    errors_result = best_ind.calc_all_fitness(test=True, solver=solver)
+                    errors_result = best_ind.calc_all_fitness(test=True, solver=solver, rtol=rtol, atol=atol)
                 else:
-                    errors_result = best_ind.calc_all_fitness(test=False, solver=solver)
+                    errors_result = best_ind.calc_all_fitness(test=False, solver=solver, rtol=rtol, atol=atol)
             else: 
                 errors_result = {
                     'ABS': None, 
@@ -75,6 +75,8 @@ class Method:
                 'best_ind': best_ind if best_ind else None,
                 'error_type': error,
                 'solver': solver,
+                'rtol': rtol,
+                'atol': atol,
                 'seed': seed,
                 'ABS_Fitness': errors_result['ABS'],
                 'SQUARED_Fitness': errors_result['SQUARED'],
@@ -205,17 +207,17 @@ class DE(Method):
             self.evalPoints[aux]=time.time()
 
     @staticmethod
-    def objective_function_DE(params,solver,error,model,info=False):
+    def objective_function_DE(params,solver,error,model,info=False,rtol=1.49012e-8,atol=1.49012e-8):
             ind = Individual.list_to_ind(params,model)
-            ind.calculate_fitness(error=error,solver=solver,info=info)
+            ind.calculate_fitness(error=error,solver=solver,info=info,rtol=rtol,atol=atol)
             return ind.fitness
 
-    def execute(self, logging, solver, error, seed, gens=5000, verbose=False,parallel=1,info=False):
+    def execute(self, logging, solver, error, seed, gens=5000, verbose=False,parallel=1,info=False,rtol=1.49012e-8,atol=1.49012e-8):
         workers_aux=parallel
         if info and parallel==1:
             info=open(info,"w",newline="")
             info.write("tempo_de_integracao,numero_total_de_passos_realizados_nst,numero_de_avaliacoes_funcao_nfe,numero_avaliacoes_jacobiana_nje\n")
-        args_aux=(solver,error,self.model,info)
+        args_aux=(solver,error,self.model,info,rtol,atol)
         result = differential_evolution(
             DE.objective_function_DE,
             self.model.bounds_list(),

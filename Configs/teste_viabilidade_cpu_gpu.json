@@ -1,0 +1,15 @@
+{
+  "model": "GRN5",
+  "train_percentage": 0.7,
+  "method_class": "DE",
+  "seeds": [0],
+  "n_cores": [8],
+  "max_gen": 100,
+  "interval_evaluation": 5,
+  "solvers": ["ODEINT", "RK45", "TORCH"],
+  "rtol": 1.49012e-8,
+  "atol": 1.49012e-8,
+  "errors": ["MSE"],
+  "info": false,
+  "NExec": 1
+}

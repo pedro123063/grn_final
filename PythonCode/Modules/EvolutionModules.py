@@ -79,7 +79,7 @@ class Individual:
     # def solve_ivp(self, solver='RK45'):
     #     return integrate.solve_ivp(self.model.system, self.model.t_span, self.model.initial_conditions, method=solver, t_eval=self.model.t_eval, args=(self, self.equation), min_step=0.001).y
     
-    def solve_ivp(self, test=False, solver='RK45',info=False):
+    def solve_ivp(self, test=False, solver='RK45',info=False, rtol=1.49012e-8, atol=1.49012e-8):
         if test:
             initial_conditions = self.model.test_initial_conditions
             t_eval = self.model.t_test
@@ -98,7 +98,9 @@ class Individual:
                 initial_conditions,
                 t_eval,
                 args=(self, self.equation, self.model.labels),
-                method=method
+                method=method,
+                rtol=rtol,
+                atol=atol
             )
             return sol.T
 
@@ -110,7 +112,9 @@ class Individual:
                     t_eval,
                     args=(self, self.equation,self.model.labels),
                     tfirst=True,  # Important: tells odeint the function is (t, y) instead of (y, t)
-                    hmin=0.001
+                    hmin=0.001,
+                    rtol=rtol,
+                    atol=atol
                 )
             else:
                 t0 = time.perf_counter_ns()
@@ -121,7 +125,9 @@ class Individual:
                     args=(self, self.equation,self.model.labels),
                     tfirst=True,  # Important: tells odeint the function is (t, y) instead of (y, t)
                     hmin=0.001,
-                    full_output=True
+                    full_output=True,
+                    rtol=rtol,
+                    atol=atol
                 )
                 t1 = time.perf_counter_ns()
                 tempo_s = (t1 - t0) / 1e9
@@ -139,7 +145,8 @@ class Individual:
                 method=solver,
                 t_eval=t_eval,
                 args=(self, self.equation,self.model.labels),
-                min_step=0.001
+                rtol=rtol,
+                atol=atol
             ).y
     
     def ind_to_list(self):
@@ -163,13 +170,13 @@ class Individual:
         return ind_list
         
     # model.original_train vira o argumento data   
-    def calculate_fitness(self, test=False, solver='RK45', error='SQUARED',info=False):
+    def calculate_fitness(self, test=False, solver='RK45', error='SQUARED',info=False, rtol=1.49012e-8, atol=1.49012e-8):
         if test:
             data = self.model.original_test
         else:
             data = self.model.original_train
         try:
-            y = self.solve_ivp(test=test, solver=solver,info=info )
+            y = self.solve_ivp(test=test, solver=solver,info=info, rtol=rtol, atol=atol)
             #print(f"\n\n y: {y} \n\n")
             self.fitness = Helper.calculate_error(data, y, error)
             #print(f"\n\n fitness:{self.fitness}  \n\n")
@@ -179,14 +186,14 @@ class Individual:
             print("Overflow")
             self.fitness = 1e6
             
-    def calc_all_fitness(self, test=False, solver='RK45'):
+    def calc_all_fitness(self, test=False, solver='RK45', rtol=1.49012e-8, atol=1.49012e-8):
         if test:
             data = self.model.original_test
         else:
             data = self.model.original_train
         
         
-        y = self.solve_ivp(test=test, solver=solver)
+        y = self.solve_ivp(test=test, solver=solver, rtol=rtol, atol=atol)
         fitness_dict = {}
         for error, error_func in Helper.errors_dict().items():
               fitness_dict[error] = error_func(data, y,)

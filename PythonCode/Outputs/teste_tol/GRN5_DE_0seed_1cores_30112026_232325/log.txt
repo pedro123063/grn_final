@@ -1,0 +1,33 @@
+2026-11-30 23:23:25,160 | INFO | Starting execution - Serial
+2026-11-30 23:23:25,160 | INFO | Running with seed=0, solver=ODEINT, error=MSE
+2026-11-30 23:23:25,160 | INFO | Starting execution for DE: Solver=ODEINT, Error=MSE, Seed=0, rtol=1e-06, atol=1e-06
+2026-11-30 23:23:25,160 | INFO | comeco de execucao30/11/2026 23:23:25
+2026-11-30 23:23:25,160 | INFO | numero de cores: 1 | numero de geracoes : 2 | seed:0
+2026-11-30 23:23:26,652 | INFO | 
+2026-11-30 23:23:26,652 | INFO | gen 0: 1796091805.1607966
+2026-11-30 23:23:26,652 | INFO | gen 1: 0.9848282337188721
+2026-11-30 23:23:26,652 | INFO | gen 2: 1.491549015045166
+2026-11-30 23:23:26,656 | INFO | Execution finished for solver: ODEINT, seed: 0, error: MSE in 1.49 seconds.
+2026-11-30 23:23:26,659 | INFO | Results saved to c:\Users\Pedro\faculdade\IniciacaoCientifica\grn_final\grn_final\PythonCode\Outputs\teste_tol\GRN5_DE_0seed_1cores_30112026_232325\results.csv
+2026-11-30 23:23:26,659 | INFO | Running with seed=0, solver=RK45, error=MSE
+2026-11-30 23:23:26,659 | INFO | Starting execution for DE: Solver=RK45, Error=MSE, Seed=0, rtol=1e-06, atol=1e-06
+2026-11-30 23:23:26,660 | INFO | comeco de execucao30/11/2026 23:23:26
+2026-11-30 23:23:26,660 | INFO | numero de cores: 1 | numero de geracoes : 2 | seed:0
+2026-11-30 23:23:29,539 | INFO | 
+2026-11-30 23:23:29,539 | INFO | gen 0: 1796091806.6600435
+2026-11-30 23:23:29,539 | INFO | gen 1: 1.9238636493682861
+2026-11-30 23:23:29,539 | INFO | gen 2: 2.879460573196411
+2026-11-30 23:23:29,544 | INFO | Execution finished for solver: RK45, seed: 0, error: MSE in 2.88 seconds.
+2026-11-30 23:23:29,545 | INFO | Results saved to c:\Users\Pedro\faculdade\IniciacaoCientifica\grn_final\grn_final\PythonCode\Outputs\teste_tol\GRN5_DE_0seed_1cores_30112026_232325\results.csv
+2026-11-30 23:23:29,545 | INFO | Running with seed=0, solver=TORCH, error=MSE
+2026-11-30 23:23:29,545 | INFO | Starting execution for DE: Solver=TORCH, Error=MSE, Seed=0, rtol=1e-06, atol=1e-06
+2026-11-30 23:23:29,545 | INFO | comeco de execucao30/11/2026 23:23:29
+2026-11-30 23:23:29,545 | INFO | numero de cores: 1 | numero de geracoes : 2 | seed:0
+2026-11-30 23:30:18,034 | INFO | 
+2026-11-30 23:30:18,034 | INFO | gen 0: 1796091809.5458007
+2026-11-30 23:30:18,034 | INFO | gen 1: 239.87552881240845
+2026-11-30 23:30:18,034 | INFO | gen 2: 408.48822569847107
+2026-11-30 23:30:18,783 | INFO | Execution finished for solver: TORCH, seed: 0, error: MSE in 408.49 seconds.
+2026-11-30 23:30:18,787 | INFO | Results saved to c:\Users\Pedro\faculdade\IniciacaoCientifica\grn_final\grn_final\PythonCode\Outputs\teste_tol\GRN5_DE_0seed_1cores_30112026_232325\results.csv
+2026-11-30 23:30:18,790 | INFO | Results saved to c:\Users\Pedro\faculdade\IniciacaoCientifica\grn_final\grn_final\PythonCode\Outputs\teste_tol\GRN5_DE_0seed_1cores_30112026_232325\results.csv
+2026-11-30 23:30:18,790 | INFO | Execution finished in 413.63 seconds.

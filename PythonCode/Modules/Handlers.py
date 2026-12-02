@@ -13,7 +13,7 @@ from Modules.Plotters import Plotter
 import traceback
 
 class ExecutionHandler:
-    def __init__(self, model, method_class, seeds, solvers, errors, generations, output_path=None, parallel=False,desired_gens=None,info=False, **kwargs):
+    def __init__(self, model, method_class, seeds, solvers, errors, generations, output_path=None, parallel=False,desired_gens=None,info=False, rtol=1.49012e-8, atol=1.49012e-8, **kwargs):
         self.model = model
         self.method_cls = method_class  # Classe do método
         self.method_name = method_class.__name__.upper()
@@ -27,6 +27,8 @@ class ExecutionHandler:
         self.desired_gens=desired_gens
         self.kwargs = kwargs
         self.info=info
+        self.rtol = rtol
+        self.atol = atol
     
     @property
     def run_path(self):
@@ -109,6 +111,8 @@ class ExecutionHandler:
                 verbose=True
                 ,parallel=parallel
                 ,info=info
+                ,rtol=self.rtol
+                ,atol=self.atol
             )
             result.update({
                 'model': self.model.name,

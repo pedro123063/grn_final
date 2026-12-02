@@ -25,6 +25,8 @@ def generate_default_config(config_name, configs_dir=CONFIGS_DIR):
         "max_gen": 16,
         "interval_evaluation": 8,
         "solvers": ["ODEINT"],
+        "rtol": 1.49012e-8,
+        "atol": 1.49012e-8,
         "errors": ["MSE"],
         "info": False,
         "NExec": 1,
@@ -147,6 +149,8 @@ def assemble_handlers(tuple_list, config, config_name, outputs_dir=OUTPUTS_DIR):
             parallel=n_cores,
             desired_gens=desired_gens,
             info=config["info"],
+            rtol=config.get("rtol", 1.49012e-8),
+            atol=config.get("atol", 1.49012e-8),
         )
         handlers_list.append(handler)
 
